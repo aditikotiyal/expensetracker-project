@@ -1,0 +1,17 @@
+### Register
+POST http://localhost:8081/auth/register
+Content-Type: application/json
+
+{
+  "username": "aditi",
+  "password": "1234"
+}
+
+### Login
+POST http://localhost:8081/auth/login
+Content-Type: application/json
+
+{
+  "username": "aditi",
+  "password": "1234"
+}

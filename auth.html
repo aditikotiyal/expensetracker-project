@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker - Login</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="or">Welcome to Expense Tracker</div>
+
+        <!-- Login Box -->
+        <div class="box">
+            <h2>Login</h2>
+
+            <input type="text" id="loginUsername" placeholder="Enter Name">
+            <input type="password" id="loginPassword" placeholder="Enter Password">
+
+            <button onclick="login()">Login</button>
+
+            <p id="loginMessage"></p>
+        </div>
+
+        <div class="or">OR</div>
+
+        <!-- Register Box -->
+        <div class="box">
+            <h2>Register</h2>
+
+            <input type="text" id="regUsername" placeholder="Enter Name">
+            <input type="password" id="regPassword" placeholder="Enter Password">
+
+            <button onclick="register()">Register</button>
+
+            <p id="message"></p>
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

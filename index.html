@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <h2>ExpensePro</h2>
+          <p>Fintech Dashboard</p>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-target="dashboard-section"><span>🏠</span>Dashboard</a>
+          <a href="#" class="nav-item" data-target="transactions-section"><span>💳</span>Transactions</a>
+          <a href="#" class="nav-item" data-target="analytics-section"><span>📊</span>Analytics</a>
+          <a href="#" class="nav-item" data-target="budget-section"><span>🎯</span>Budget</a>
+        </nav>
+      </aside>
+
+      <div class="content-area">
+        <header class="header">
+          <div>
+            <h2>Dashboard Overview</h2>
+            <p class="subtitle">Track spending, savings, and budgets in one place</p>
+          </div>
+          <div class="header-actions">
+            <div class="profile-chip">👤 Aditi</div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <main class="main">
+          <div id="dashboard-section">
+            <section class="card balance-card">
+              <div class="card-icon">💰</div>
+              <h4>Total Balance</h4>
+              <h1 id="balance">$0.00</h1>
+            </section>
+
+            <section class="card">
+              <div class="row">
+                <div class="income box-item">
+                  <div class="mini-icon">📈</div>
+                  <h4>Income</h4>
+                  <p id="money-plus" class="money-plus">+$0.00</p>
+                </div>
+                <div class="expense box-item">
+                  <div class="mini-icon">📉</div>
+                  <h4>Expense</h4>
+                  <p id="money-minus" class="money-minus">-$0.00</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3>Savings</h3>
+              <div class="row">
+                <div class="box-item savings-box">
+                  <h4>Total Savings</h4>
+                  <p id="total-savings" class="money-plus">$0.00</p>
+                </div>
+                <div class="box-item savings-box">
+                  <h4>Savings Rate</h4>
+                  <p id="savings-rate" class="savings-rate">0.00%</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div id="transactions-section" class="hidden">
+            <section class="card">
+              <h3>Search & Filter</h3>
+              <div class="row">
+                <div class="form-control">
+                  <label for="from-date">From Date</label>
+                  <input type="date" id="from-date" />
+                </div>
+                <div class="form-control">
+                  <label for="to-date">To Date</label>
+                  <input type="date" id="to-date" />
+                </div>
+              </div>
+              <div class="row">
+                <button id="apply-filter-btn" class="btn" type="button">Apply Filter</button>
+                <button id="reset-filter-btn" class="btn secondary-btn" type="button">Reset Filter</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3>History</h3>
+              <ul id="list" class="list"></ul>
+            </section>
+
+            <section class="card">
+              <h3>Add New Transaction</h3>
+              <form id="form">
+                <div class="form-control">
+                  <label for="text">Text</label>
+                  <input type="text" id="text" placeholder="Enter text..." />
+                </div>
+                <div class="form-control">
+                  <label for="amount">Amount (negative = expense, positive = income)</label>
+                  <input type="number" id="amount" placeholder="Enter amount..." />
+                </div>
+                <div class="form-control">
+                  <label for="expense-date">Date</label>
+                  <input type="date" id="expense-date" />
+                </div>
+                <button class="btn" type="submit">Add Transaction</button>
+              </form>
+            </section>
+          </div>
+
+          <div id="analytics-section" class="hidden">
+            <section class="card">
+              <h3>Advanced Dashboard Analytics</h3>
+              <div class="row">
+                <div class="form-control">
+                  <label for="analytics-month">Month</label>
+                  <input type="month" id="analytics-month" />
+                </div>
+                <button id="analytics-btn" class="btn" type="button">Load Analytics</button>
+              </div>
+              <div id="analytics-result" class="status-box">Analytics not loaded.</div>
+            </section>
+
+            <section class="card">
+              <h3>Fintech Analytics Dashboard</h3>
+              <div class="analytics-grid">
+                <div class="chart-card">
+                  <h4>Expenses by Category</h4>
+                  <canvas id="expensePieChart"></canvas>
+                </div>
+                <div class="chart-card">
+                  <h4>Monthly Income vs Expense</h4>
+                  <canvas id="incomeExpenseBarChart"></canvas>
+                </div>
+                <div class="chart-card chart-card-wide">
+                  <h4>Spending Trend Over Time</h4>
+                  <canvas id="spendingTrendLineChart"></canvas>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3>Monthly Report</h3>
+              <div class="row">
+                <div class="form-control">
+                  <label for="report-month">Month</label>
+                  <input type="month" id="report-month" />
+                </div>
+                <button id="report-btn" class="btn" type="button">Generate Report</button>
+                <button id="download-report-btn" class="btn secondary-btn" type="button">Download CSV</button>
+              </div>
+              <div id="report-result" class="status-box">No report generated yet.</div>
+            </section>
+          </div>
+
+          <div id="budget-section" class="hidden">
+            <section class="card">
+              <h3>Budget Management</h3>
+              <form id="budget-form">
+                <div class="row">
+                  <div class="form-control">
+                    <label for="budget-month">Month</label>
+                    <input type="month" id="budget-month" />
+                  </div>
+                  <div class="form-control">
+                    <label for="budget-amount">Monthly Budget</label>
+                    <input type="number" id="budget-amount" placeholder="e.g. 25000" />
+                  </div>
+                </div>
+                <button class="btn" type="submit">Save Budget</button>
+              </form>
+              <p id="budget-status" class="status-box">No budget status yet.</p>
+            </section>
+
+            <section class="card">
+              <h3>Shared Wallets</h3>
+              <form id="wallet-form">
+                <div class="row">
+                  <div class="form-control">
+                    <label for="wallet-name">Wallet Name</label>
+                    <input type="text" id="wallet-name" placeholder="Trip / Home / Roommates" />
+                  </div>
+                  <div class="form-control">
+                    <label for="wallet-members">Members (comma separated)</label>
+                    <input type="text" id="wallet-members" placeholder="user1,user2,user3" />
+                  </div>
+                </div>
+                <button class="btn" type="submit">Create Shared Wallet</button>
+              </form>
+              <div id="wallet-status" class="status-box">No shared wallet loaded.</div>
+              <ul id="wallet-list" class="list"></ul>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JavaYscript Project  -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
